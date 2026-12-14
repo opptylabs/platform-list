@@ -6,11 +6,11 @@ export const platform: PlatformRaw = {
     "Kamino is a DeFi protocol offering lending, borrowing, automated liquidity vaults, and leverage products.",
   defiLlamaId: "kamino-finance",
   links: {
-    website: "https://kamino.finance/",
+    website: "https://kamino.com/",
     discord: "https://discord.com/invite/kaminofinance",
     twitter: "https://x.com/kamino",
     github: "https://github.com/Kamino-Finance",
-    documentation: "https://docs.kamino.finance/",
+    documentation: "https://kamino.com/docs",
   },
   platformToken: "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
   tags: ["lending", "vault"],

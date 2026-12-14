@@ -28,7 +28,6 @@ import * as byreal from "./byreal";
 import * as caged from "./caged";
 import * as candle from "./candle";
 import * as cesto from "./cesto";
-import * as chopcorp from "./chopcorp";
 import * as circuit from "./circuit";
 import * as circular from "./circular";
 import * as citrus from "./citrus";
@@ -83,7 +82,6 @@ import * as hedgehog from "./hedgehog";
 import * as helio from "./helio";
 import * as helium from "./helium";
 import * as helius from "./helius";
-import * as honeyland from "./honeyland";
 import * as hubra from "./hubra";
 import * as huma from "./huma";
 import * as humidifi from "./humidifi";
@@ -102,11 +100,14 @@ import * as jupiterOfferbook from "./jupiter-offerbook";
 import * as jupiterPerps from "./jupiter-perps";
 import * as jupiterPortfolio from "./jupiter-portfolio";
 import * as jupiterPredict from "./jupiter-predict";
+import * as jupiterVaults from "./jupiter-vaults";
 import * as jupiterWallet from "./jupiter-wallet";
+import * as jupiterYolo from "./jupiter-yolo";
 import * as kamino from "./kamino";
 import * as kast from "./kast";
 import * as kyros from "./kyros";
 import * as lavarage from "./lavarage";
+import * as leapsFinance from "./leaps-finance";
 import * as lince from "./lince";
 import * as lombard from "./lombard";
 import * as loopscale from "./loopscale";
@@ -182,17 +183,18 @@ import * as reap from "./reap";
 import * as recc from "./recc";
 import * as refihub from "./refihub";
 import * as reflect from "./reflect";
-import * as reflex from "./reflex";
 import * as renzo from "./renzo";
 import * as rise from "./rise";
 import * as robinhood from "./robinhood";
 import * as runemine from "./runemine";
 import * as sanctum from "./sanctum";
+import * as satRush from "./sat-rush";
 import * as save from "./save";
 import * as sendai from "./sendai";
 import * as sharky from "./sharky";
 import * as slabdrop from "./slabdrop";
 import * as smb from "./smb";
+import * as sofinance from "./sofinance";
 import * as solanaExplorer from "./solana-explorer";
 import * as solanaFm from "./solana-fm";
 import * as solanabeach from "./solanabeach";
@@ -233,6 +235,7 @@ import * as tuktuk from "./tuktuk";
 import * as turbinecash from "./turbinecash";
 import * as tuyo from "./tuyo";
 import * as vectis from "./vectis";
+import * as velocity from "./velocity";
 import * as voltr from "./voltr";
 import * as wasabi from "./wasabi";
 import * as wbtc from "./wbtc";
@@ -274,7 +277,6 @@ export const platforms: PlatformRaw[] = [
   caged.platform,
   candle.platform,
   cesto.platform,
-  chopcorp.platform,
   circuit.platform,
   circular.platform,
   citrus.platform,
@@ -329,7 +331,6 @@ export const platforms: PlatformRaw[] = [
   helio.platform,
   helium.platform,
   helius.platform,
-  honeyland.platform,
   hubra.platform,
   huma.platform,
   humidifi.platform,
@@ -348,11 +349,14 @@ export const platforms: PlatformRaw[] = [
   jupiterPerps.platform,
   jupiterPortfolio.platform,
   jupiterPredict.platform,
+  jupiterVaults.platform,
   jupiterWallet.platform,
+  jupiterYolo.platform,
   kamino.platform,
   kast.platform,
   kyros.platform,
   lavarage.platform,
+  leapsFinance.platform,
   lince.platform,
   lombard.platform,
   loopscale.platform,
@@ -428,17 +432,18 @@ export const platforms: PlatformRaw[] = [
   recc.platform,
   refihub.platform,
   reflect.platform,
-  reflex.platform,
   renzo.platform,
   rise.platform,
   robinhood.platform,
   runemine.platform,
   sanctum.platform,
+  satRush.platform,
   save.platform,
   sendai.platform,
   sharky.platform,
   slabdrop.platform,
   smb.platform,
+  sofinance.platform,
   solanaExplorer.platform,
   solanaFm.platform,
   solanabeach.platform,
@@ -479,6 +484,7 @@ export const platforms: PlatformRaw[] = [
   turbinecash.platform,
   tuyo.platform,
   vectis.platform,
+  velocity.platform,
   voltr.platform,
   wasabi.platform,
   wbtc.platform,
@@ -542,10 +548,6 @@ export const contracts: Contract[] = [
   ...caged.contracts.map((c) => ({ ...c, platformId: caged.platform.id })),
   ...candle.contracts.map((c) => ({ ...c, platformId: candle.platform.id })),
   ...cesto.contracts.map((c) => ({ ...c, platformId: cesto.platform.id })),
-  ...chopcorp.contracts.map((c) => ({
-    ...c,
-    platformId: chopcorp.platform.id,
-  })),
   ...circuit.contracts.map((c) => ({ ...c, platformId: circuit.platform.id })),
   ...circular.contracts.map((c) => ({
     ...c,
@@ -681,10 +683,6 @@ export const contracts: Contract[] = [
   ...helio.contracts.map((c) => ({ ...c, platformId: helio.platform.id })),
   ...helium.contracts.map((c) => ({ ...c, platformId: helium.platform.id })),
   ...helius.contracts.map((c) => ({ ...c, platformId: helius.platform.id })),
-  ...honeyland.contracts.map((c) => ({
-    ...c,
-    platformId: honeyland.platform.id,
-  })),
   ...hubra.contracts.map((c) => ({ ...c, platformId: hubra.platform.id })),
   ...huma.contracts.map((c) => ({ ...c, platformId: huma.platform.id })),
   ...humidifi.contracts.map((c) => ({
@@ -739,9 +737,17 @@ export const contracts: Contract[] = [
     ...c,
     platformId: jupiterPredict.platform.id,
   })),
+  ...jupiterVaults.contracts.map((c) => ({
+    ...c,
+    platformId: jupiterVaults.platform.id,
+  })),
   ...jupiterWallet.contracts.map((c) => ({
     ...c,
     platformId: jupiterWallet.platform.id,
+  })),
+  ...jupiterYolo.contracts.map((c) => ({
+    ...c,
+    platformId: jupiterYolo.platform.id,
   })),
   ...kamino.contracts.map((c) => ({ ...c, platformId: kamino.platform.id })),
   ...kast.contracts.map((c) => ({ ...c, platformId: kast.platform.id })),
@@ -749,6 +755,10 @@ export const contracts: Contract[] = [
   ...lavarage.contracts.map((c) => ({
     ...c,
     platformId: lavarage.platform.id,
+  })),
+  ...leapsFinance.contracts.map((c) => ({
+    ...c,
+    platformId: leapsFinance.platform.id,
   })),
   ...lince.contracts.map((c) => ({ ...c, platformId: lince.platform.id })),
   ...lombard.contracts.map((c) => ({ ...c, platformId: lombard.platform.id })),
@@ -903,7 +913,6 @@ export const contracts: Contract[] = [
   ...recc.contracts.map((c) => ({ ...c, platformId: recc.platform.id })),
   ...refihub.contracts.map((c) => ({ ...c, platformId: refihub.platform.id })),
   ...reflect.contracts.map((c) => ({ ...c, platformId: reflect.platform.id })),
-  ...reflex.contracts.map((c) => ({ ...c, platformId: reflex.platform.id })),
   ...renzo.contracts.map((c) => ({ ...c, platformId: renzo.platform.id })),
   ...rise.contracts.map((c) => ({ ...c, platformId: rise.platform.id })),
   ...robinhood.contracts.map((c) => ({
@@ -915,6 +924,7 @@ export const contracts: Contract[] = [
     platformId: runemine.platform.id,
   })),
   ...sanctum.contracts.map((c) => ({ ...c, platformId: sanctum.platform.id })),
+  ...satRush.contracts.map((c) => ({ ...c, platformId: satRush.platform.id })),
   ...save.contracts.map((c) => ({ ...c, platformId: save.platform.id })),
   ...sendai.contracts.map((c) => ({ ...c, platformId: sendai.platform.id })),
   ...sharky.contracts.map((c) => ({ ...c, platformId: sharky.platform.id })),
@@ -923,6 +933,10 @@ export const contracts: Contract[] = [
     platformId: slabdrop.platform.id,
   })),
   ...smb.contracts.map((c) => ({ ...c, platformId: smb.platform.id })),
+  ...sofinance.contracts.map((c) => ({
+    ...c,
+    platformId: sofinance.platform.id,
+  })),
   ...solanaExplorer.contracts.map((c) => ({
     ...c,
     platformId: solanaExplorer.platform.id,
@@ -1026,6 +1040,10 @@ export const contracts: Contract[] = [
   })),
   ...tuyo.contracts.map((c) => ({ ...c, platformId: tuyo.platform.id })),
   ...vectis.contracts.map((c) => ({ ...c, platformId: vectis.platform.id })),
+  ...velocity.contracts.map((c) => ({
+    ...c,
+    platformId: velocity.platform.id,
+  })),
   ...voltr.contracts.map((c) => ({ ...c, platformId: voltr.platform.id })),
   ...wasabi.contracts.map((c) => ({ ...c, platformId: wasabi.platform.id })),
   ...wbtc.contracts.map((c) => ({ ...c, platformId: wbtc.platform.id })),

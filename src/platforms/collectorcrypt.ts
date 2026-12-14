@@ -14,4 +14,9 @@ export const platform: PlatformRaw = {
   platformToken: "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
 };
 
-export const contracts: ContractRaw[] = [];
+export const contracts: ContractRaw[] = [
+  {
+    name: "Marketplace",
+    address: "CcmRKTuZCGJBWQwMHvDYApBRvSZNHqGJXkznqpDTSQUr",
+  },
+];
